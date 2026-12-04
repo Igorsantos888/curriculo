@@ -183,9 +183,9 @@ export const DocumentA4Preview: React.FC<DocumentA4PreviewProps> = ({
       </div>
 
       {/* Folha física A4 (210mm x 297mm) */}
-      <div ref={containerRef} className="w-full pb-8 flex justify-center overflow-hidden">
+      <div ref={containerRef} className="w-full pb-8 flex justify-center overflow-hidden print:block print:p-0 print:pb-0 print:overflow-visible">
         <div
-          className="origin-top"
+          className="origin-top print-reset-transform"
           style={{
             transform: scale < 1 ? `scale(${scale})` : undefined,
             height: scale < 1 ? `calc(297mm * ${scale})` : undefined,

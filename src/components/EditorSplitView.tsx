@@ -238,7 +238,7 @@ export const EditorSplitView: React.FC<EditorSplitViewProps> = ({
       )}
 
       {/* Split-Screen Principal */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 print:block">
         {/* Coluna de Edição (Esquerda) */}
         <div
           className={`editor-column no-print lg:col-span-5 xl:col-span-5 bg-surface-card border-r border-surface-border flex flex-col ${
@@ -1224,7 +1224,7 @@ export const EditorSplitView: React.FC<EditorSplitViewProps> = ({
 
         {/* Coluna de Renderização A4 (Direita) */}
         <div
-          className={`lg:col-span-7 xl:col-span-7 bg-neutral-light p-4 sm:p-6 overflow-y-auto pb-24 lg:pb-10 ${
+          className={`lg:col-span-7 xl:col-span-7 bg-neutral-light p-4 sm:p-6 overflow-y-auto pb-24 lg:pb-10 print:block print:p-0 print:bg-white print:overflow-visible ${
             mobileMode === 'edit' ? 'hidden lg:block' : 'block'
           }`}
         >

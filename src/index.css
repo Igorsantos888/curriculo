@@ -34,6 +34,12 @@
     display: block !important;
   }
 
+  .print-reset-transform {
+    transform: none !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+
   .a4-page {
     width: 210mm !important;
     height: 297mm !important;
