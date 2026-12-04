@@ -131,6 +131,12 @@ export const storageEngine = {
 
     return { profile, documents, entitlements };
   },
+
+  clearAllData(): void {
+    localStorage.removeItem(STORAGE_KEYS.PROFILE);
+    localStorage.removeItem(STORAGE_KEYS.DOCUMENTS);
+    localStorage.removeItem(STORAGE_KEYS.ENTITLEMENTS);
+  },
 };
 
 export function createDebouncedSaver<T>(fn: (value: T) => void, delayMs = 300) {

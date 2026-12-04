@@ -189,6 +189,14 @@ export function App() {
     }
   }, []);
 
+  const handleClearAllData = useCallback(() => {
+    storageEngine.clearAllData();
+    setProfile(DEFAULT_BASE_PROFILE);
+    setDocuments([]);
+    setEntitlements(DEFAULT_ENTITLEMENTS);
+    setActiveDocId(null);
+  }, []);
+
   return (
     <>
       {activeDoc ? (
@@ -217,6 +225,7 @@ export function App() {
           onOpenPaywall={() => setIsPaywallOpen(true)}
           onExportBackup={handleExportBackup}
           onImportBackup={handleImportBackup}
+          onClearAllData={handleClearAllData}
         />
       )}
 

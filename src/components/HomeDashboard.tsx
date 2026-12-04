@@ -40,6 +40,7 @@ interface HomeDashboardProps {
   onOpenPaywall: () => void;
   onExportBackup: () => void;
   onImportBackup: (jsonText: string) => void;
+  onClearAllData: () => void;
 }
 
 export const HomeDashboard: React.FC<HomeDashboardProps> = ({
@@ -57,6 +58,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   onOpenPaywall,
   onExportBackup,
   onImportBackup,
+  onClearAllData,
 }) => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [profileDraft, setProfileDraft] = useState<BaseProfile>(baseProfile);
@@ -308,6 +310,22 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               >
                 <Download className="w-3.5 h-3.5" />
                 Backup .json
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      'Deseja apagar todos os documentos, perfil base e dados salvos neste navegador?'
+                    )
+                  ) {
+                    onClearAllData();
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-200 bg-white text-xs font-semibold text-state-danger hover:bg-red-50"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                Limpar tudo
               </button>
             </div>
           </div>
